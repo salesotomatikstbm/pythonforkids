@@ -1,0 +1,41 @@
+import turtle
+
+# Set up the screen
+screen = turtle.Screen()
+screen.bgcolor("lightblue")  # Set background color
+
+# Create a turtle object
+pen = turtle.Turtle()
+pen.speed(3)  # Set turtle speed to normal
+
+# Function to draw a square
+def draw_square(size):
+    for _ in range(4):
+        pen.forward(size)
+        pen.left(90)
+
+# Function to draw a triangle (roof)
+def draw_triangle(size):
+    for _ in range(3):
+        pen.forward(size)
+        pen.left(120)
+
+# Move the turtle to starting position
+pen.penup()
+pen.goto(-100, -100)
+pen.pendown()
+
+# Draw the square (base of the house)
+draw_square(200)
+
+# Move to the position for the roof
+pen.penup()
+pen.goto(-100, 100)
+pen.pendown()
+
+# Draw the roof (triangle)
+draw_triangle(200)
+
+# Keep the window open
+pen.hideturtle()
+screen.mainloop()
